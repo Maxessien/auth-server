@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        ALTER TABLE users\n        ADD COLUMN last_login TIMESTAMPTZ NOT NULL DEFAULT NOW(),\n        ADD COLUMN created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),\n        ADD COLUMN updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()\n    ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "263a5b93efd954c12e27b4448b14e07a4130016c8ef1515dd60bc9c97f1fb94b"
+}

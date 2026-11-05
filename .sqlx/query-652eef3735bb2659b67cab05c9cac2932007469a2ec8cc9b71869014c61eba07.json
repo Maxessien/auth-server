@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        CREATE TABLE IF NOT EXISTS sessions (\n        id TEXT NOT NULL,\n        access_token TEXT NOT NULL,\n        refresh_token TEXT NOT NULL\n        )\n    ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "652eef3735bb2659b67cab05c9cac2932007469a2ec8cc9b71869014c61eba07"
+}

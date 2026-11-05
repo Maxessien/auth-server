@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            UPDATE users SET phone_verified = $1 WHERE phone = $2\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Bool",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "266c0395b4692ba9d261ee42dc383d0b208f66b5a0db5cd613eadf057eb5a49d"
+}

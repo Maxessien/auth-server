@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        CREATE TABLE IF NOT EXISTS users (\n        user_id TEXT PRIMARY KEY,\n        user_name TEXT NOT NULL,\n        password_hash TEXT NOT NULL,\n        email TEXT NOT NULL UNIQUE,\n        phone TEXT UNIQUE,\n        email_verified BOOLEAN NOT NULL DEFAULT false,\n        phone_verified BOOLEAN NOT NULL DEFAULT false\n        )\n    ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "884f0a6f733cb96967655920a6b01da999cb75ae33bdac9104976b57df4f6422"
+}
