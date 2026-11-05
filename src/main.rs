@@ -139,7 +139,7 @@ async fn main() {
             ServiceBuilder::new()
                 .layer(TraceLayer::new_for_http())
                 .layer(
-                    CorsLayer::permissive().allow_origin(if cors_origin.len() == 0 {
+                    CorsLayer::very_permissive().allow_origin(if cors_origin.len() == 0 {
                         vec![]
                     } else {
                         let parsed = cors_origin
