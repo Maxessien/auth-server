@@ -45,7 +45,7 @@ async fn create_user_table(pool: &AppPool) {
     let res = query!(
         "
         ALTER TABLE users
-        ADD COLUMN last_login TIMESTAMPTZ NOT NULL,
+        ADD COLUMN last_login TIMESTAMPTZ NOT NULL DEFAULT NOW(),
         ADD COLUMN created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
         ADD COLUMN updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     "
@@ -57,7 +57,7 @@ async fn create_user_table(pool: &AppPool) {
     let res = query!(
         "
         ALTER TABLE users
-        ADD COLUMN last_login TIMESTAMP NOT NULL,
+        ADD COLUMN last_login TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
         ADD COLUMN created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
         ADD COLUMN updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
     "

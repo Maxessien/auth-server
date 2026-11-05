@@ -36,7 +36,10 @@ pub async fn register_user(
     let argon2 = Argon2::default();
     let password_hash = match argon2.hash_password(&body.password.as_bytes()) {
         Ok(hash) => hash.to_string(),
-        Err(_) => return StatusCode::INTERNAL_SERVER_ERROR,
+        Err(err) => {
+		dbg!(err);
+		return StatusCode::INTERNAL_SERVER_ERROR;
+	},
     };
 
     let query_res = register_user_query(body, password_hash, &pool).await;
@@ -44,6 +47,7 @@ pub async fn register_user(
     if let Err(err) = query_res {
         return match err.as_database_error() {
             Some(error) => {
+		dbg!(&error);
                 if error.is_unique_violation() {
                     StatusCode::CONFLICT
                 } else if error.is_check_violation() {
@@ -152,7 +156,7 @@ pub async fn login_user(
         build_tokens(jwt_secret, &user_without_password, &sessions).await;
 
     let res_body = handle_errs(
-        serde_json::to_vec(&user),
+        serde_json::to_vec(&user_without_password),
         |_| {
             let mut res_parts_clone = res_parts.clone();
             res_parts_clone.status = StatusCode::INTERNAL_SERVER_ERROR;

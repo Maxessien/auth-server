@@ -37,6 +37,8 @@ pub async fn build_tokens(
         iss_id: iss_id.clone(),
     };
 
+	//CryptoProvider::install_default();
+
     let access_token =
         jsonwebtoken::encode(&encoding_header, &access_claims, &encoding_key).unwrap();
 
